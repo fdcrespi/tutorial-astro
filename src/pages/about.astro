@@ -1,0 +1,62 @@
+---
+import Layout from "../layouts/Layout.astro"
+
+const pageTitle = "About Me"
+const identity = {
+  name: "Federico Crespi",
+  role: "Desarrollador Web",
+  bio: "Apasionado por construir sitios web rápidos y modernos con Astro.",
+  contact: {
+    email: "email@com.com",
+    twitter: "tu_twitter",
+    github: "tu_github",
+    linkedin: "tu_linkedin",
+  },
+}
+
+const skills = [
+  "HTML",
+  "CSS",
+  "JavaScript",
+  "Astro",
+  "React",
+  "Node.js",
+]
+
+const happy = true
+const finished = false
+const goal = 3
+---
+  
+<Layout>
+  <h1>Mi sitio Astro</h1>
+  <h1>{pageTitle}</h1>
+  <h2>... y mi nuevo sitio Astro!</h2>
+
+  <p>Estoy trabajando en el tutorial introductorio de Astro. Esta es la segunda página de mi sitio web, y es la primera que he construido yo mismo!</p>
+
+  <p>Este sitio se irá actualizando a medida que vaya completando más partes del tutorial, así que no dejes de visitarlo para ver cómo va mi viaje!</p>
+  <h2>Sobre mí</h2>
+  <p><strong>Nombre:</strong> {identity.name}</p>
+  <p><strong>Rol:</strong> {identity.role}</p>
+
+  <p><strong>Bio:</strong> {identity.bio}</p>
+  <h2>Habilidades</h2>
+  <ul>
+    {skills.map((skill) => (
+      <li>{skill}</li>
+    ))}
+  </ul>
+  <h2>Contacto</h2>
+  <p>Puedes contactarme a través de los siguientes medios:</p>
+  <ul>
+    <li><strong>Email:</strong> <a href={`mailto:${identity.contact.email}`}>{identity.contact.email}</a></li>
+    <li><strong>Twitter:</strong> <a href={`https://twitter.com/${identity.contact.twitter}`}>{identity.contact.twitter}</a></li>
+    <li><strong>GitHub:</strong> <a href={`https://github.com/${identity.contact.github}`}>{identity.contact.github}</a></li>
+    <li><strong>LinkedIn:</strong> <a href={`https://www.linkedin.com/in/${identity.contact.linkedin}`}>{identity.contact.linkedin}</a></li>
+  </ul>
+
+  {happy && <p>¡Estoy feliz de estar aprendiendo Astro!</p>}
+  {finished ? <p>He terminado el tutorial.</p> : <p>Aún no he terminado el tutorial.</p>}
+  <p>Mi objetivo es completar {goal} proyectos con Astro.</p>
+</Layout>
